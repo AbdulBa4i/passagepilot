@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Abdul · Project portfolio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8f2;color:#172f2b;font:16px/1.55 system-ui,sans-serif}
+main,header,footer{max-width:910px;margin:auto;padding:0 24px}
+header,footer,form,nav,.brand{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;padding-block:25px}
+.brand{font-weight:650}
+.brand span,button[type=submit]{background:#164d40;color:white;border-radius:12px;padding:10px 14px}
+a{color:#125846;text-underline-offset:4px}
+header a{font-size:14px;font-weight:600}
+main{padding-top:clamp(32px,8vh,100px)}
+small,summary,footer{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.08em;color:#466861}
+h1{font:normal clamp(48px,8vw,86px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:12px 0}
+p{margin:8px 0 22px}
+form{background:white;border:1px solid #bdccc4;box-shadow:0 5px 20px #173d3010;border-radius:20px;padding:10px;margin-top:30px}
+form:focus-within{outline:2px solid #438d7d}
+input,button{font:inherit;color:inherit}
+input{flex:1;min-width:0;border:0;outline:none;padding:10px;background:transparent}
+button{border:1px solid #cdd9d0;border-radius:24px;background:none;padding:8px 14px;cursor:pointer;font-size:14px}
+button:hover{background:#e2efde}
+button[type=submit]{border:none;font-weight:600;min-height:48px}
+button[type=submit]:hover{background:#286657}
+nav{flex-wrap:wrap;gap:8px;margin:18px 0 36px}
+article{background:white;border:1px solid #dde3da;border-radius:20px;padding:22px 26px;margin-bottom:18px}
+article:first-child{background:#e4efdf;border-color:#d5e6cc}
+h2{font-size:19px;line-height:1.35;margin:8px 0 14px;overflow-wrap:anywhere}
+h3{font-size:15px;margin:12px 0 4px}
+article p{margin:0 0 10px;overflow-wrap:anywhere}
+summary{cursor:pointer;margin-top:20px}
+footer{margin-top:26px;border-top:1px solid #dce2d9;font-weight:400;letter-spacing:0;flex-wrap:wrap}
+@media(max-width:520px){main,header,footer{padding-inline:16px}article{padding:16px}input{padding:6px}form{gap:4px}}
+</style>
+<header><div class="brand"><span>AB</span> Abdul Bari Siddiqia</div><a href="https://github.com/AbdulBa4i">GitHub ↗</a></header>
+<main>
+<small id="label">ENGINEERING PORTFOLIO / AI &amp; ML</small>
+<h1>Ask Abdul.</h1>
+<p id="intro">Explore my projects, technical skills and the roles I’m looking for.</p>
+<form><input type="search" maxlength="300" required aria-label="Question" placeholder="Ask about my work…" autocomplete="off"><button type="submit">Ask ↑</button></form>
+<nav aria-label="Suggested questions"></nav>
+<section aria-live="polite" aria-label="Matches"></section>
+</main>
+<footer><span>Local search · No questions sent to a server</span><a href="https://github.com/AbdulBa4i/ask-abdul">View source ↗</a></footer>
+<script src="profile.js"></script>
+<script src="search.js"></script>
+<script>
+const find = buildSearch(profile);
+const get = selector => document.querySelector(selector);
+const input = get("input");
+function add(parent,tag,text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function ask(question) {
+  if (!question.trim()) return;
+  const matches = find(question);
+  const card = document.createElement("article");
+  add(card,"small",matches.length ? "TOP MATCH" : "NO MATCH");
+  add(card,"h2",question);
+  if (!matches.length) add(card,"p","I couldn’t find that in the source. Try a specific project or keyword.");
+  let parent = card;
+  matches.forEach((hit,i) => {
+    if (i === 1) {
+      parent = add(card,"details","");
+      add(parent,"summary","Other matches (" + (matches.length - 1) + ")");
+    }
+    add(parent,"h3",hit.title);
+    add(parent,"p",hit.text);
+    if (hit.link) add(parent,"a","View repository ↗").href = hit.link;
+  });
+  get("section").prepend(card);
+  input.value = "";
+}
+get("form").onsubmit = event => {event.preventDefault();ask(input.value)};
+if (typeof localPDF !== "undefined") {
+  get("h1").textContent = "Search your PDF.";
+  get("#label").textContent = "LOCAL DOCUMENT";
+  get("#intro").textContent = "Enter keywords to see the matching passages and page numbers.";
+  input.placeholder = "Search this document…";
+  document.title = "Local PDF search";
+} else {
+  for (const [title,q] of [
+    ["BizGuard AI","How does BizGuard predict business failure?"],
+    ["Product labels","How does the compliance tool check packaging?"],
+    ["Skills","What programming languages do you use?"],
+    ["Career goals","Which roles are you looking for?"],
+    ["How this works","How does this chatbot work?"]
+  ]) add(get("nav"),"button",title).onclick = () => ask(q);
+  ask("How does BizGuard predict business failure?");
+}
+</script>
+</html>
