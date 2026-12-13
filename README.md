@@ -1,5 +1,7 @@
 # Ask Abdul
 
+[Open the live portfolio](https://abdulba4i.github.io/ask-abdul/)
+
 A searchable portfolio for Abdul Bari Siddiqia. Ask how [BizGuard AI](https://github.com/AbdulBa4i/bizguard-ai-public) explains a prediction, what the packaging compliance tool checks, or which programming languages I use.
 
 ![Ask Abdul showing a BizGuard AI question and its matching passage](preview.png)
