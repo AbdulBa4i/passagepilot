@@ -17,3 +17,12 @@ test('rare terms outweigh frequent terms', () => {
   const find = search([{text:'alpha'}, {text:'alpha beta'}, {text:'alpha gamma'}]);
   assert.equal(find('beta alpha')[0].text,'alpha beta');
 });
+test('generic verbs alone cannot answer unsupported questions', () => {
+  assert.deepEqual(query('Where did you use Kubernetes?'), []);
+  assert.deepEqual(query('Which airlines have you worked for?'), []);
+});
+test('document search preserves names and verbs', () => {
+  const find = search([{text:'Abdul worked here.'},{text:'worked here'}]);
+  assert.equal(find('Abdul worked')[0].text,'Abdul worked here.');
+  assert.equal(find('worked').length,2);
+});

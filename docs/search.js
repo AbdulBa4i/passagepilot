@@ -6,6 +6,9 @@ function tokens(text) {
     .map(word => word.length > 4 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0,-1) : word);
 }
 function buildSearch(passages) {
+  // Profile-specific exclusions must never hide terms in user PDFs.
+  const profileMode = passages.some(item => item.tags);
+  const generic = new Set(['work','worked','use','used','using','does','done']);
   const frequencies = new Map();
   const index = passages.map(item => {
     const words = tokens([item.title, item.tags, item.text].join(" "));
@@ -16,8 +19,9 @@ function buildSearch(passages) {
   });
   const average = index.reduce((sum, row) => sum + row.length, 0) / index.length || 1;
   return question => {
-    const terms = [...new Set(tokens(question))];
-    if (terms.length > 1) {
+    let terms = [...new Set(tokens(question))];
+    if (profileMode) terms = terms.filter(word => !generic.has(word));
+    if (profileMode && terms.length > 1) {
       // Names alone should not turn an unsupported question into a biography.
       for (const name of ["abdul","bari","siddiqua"]) {
         if (terms.includes(name) && terms.length > 1) terms.splice(terms.indexOf(name), 1);
