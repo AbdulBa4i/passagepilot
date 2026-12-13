@@ -1,8 +1,8 @@
 const profile = [
   {
     title: "About Abdul",
-    tags: "who introduction yourself background overview candidate projects built tell me about abdul bari siddiqia",
-    text: "I’m Abdul Bari Siddiqia, a final-year engineering student focused on AI and machine learning. My projects include business failure prediction and a tool that checks product labels for missing information.",
+    tags: "who introduction yourself background overview candidate projects built tell me about abdul bari siddiqua",
+    text: "I’m Abdul Bari Siddiqua, a final-year engineering student focused on AI and machine learning. My projects include business failure prediction and a tool that checks product labels for missing information.",
   },
   {
     title: "BizGuard AI",

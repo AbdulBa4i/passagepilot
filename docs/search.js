@@ -19,7 +19,7 @@ function buildSearch(passages) {
     const terms = [...new Set(tokens(question))];
     if (terms.length > 1) {
       // Names alone should not turn an unsupported question into a biography.
-      for (const name of ["abdul","bari","siddiqia"]) {
+      for (const name of ["abdul","bari","siddiqua"]) {
         if (terms.includes(name) && terms.length > 1) terms.splice(terms.indexOf(name), 1);
       }
     }
