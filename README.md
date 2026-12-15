@@ -31,10 +31,6 @@ The top match appears first, with up to two more under **Other matches**. Every 
 
 Run `node --test search.test.js` with Node 22 and `python -m unittest test_pdf` with the Python dependency installed. Tests cover question ranking, missing information, page boundaries and embedded HTML in source text.
 
-## Attribution
-
-Adapted from [Ranga Hande’s q-and-a-chatbot](https://github.com/ranga4all1/q-and-a-chatbot/tree/dafd3c581985726c2a1add39282d00b021f8699d) under the [MIT license](LICENSE). The original uses Streamlit, FAISS and AWS Bedrock for résumé Q&A. This version rewrites the retrieval and interface for offline use and adds the portfolio, local PDF export and tests.
-
 ## Retrieval evaluation
 
 Run `node evaluate.js` to replay 19 hand-labeled profile questions and six questions outside the profile. The script reports the top result, top-three hits, mean reciprocal rank and incorrect matches for unsupported questions.

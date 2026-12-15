@@ -38,7 +38,7 @@ const profile = [
   {
     title: "RAG Q&A Chatbot",
     tags: "chatbot rag search retrieval bm25 browser pdf offline build works architecture portfolio",
-    text: "I adapted Ranga Hande’s résumé chatbot into a browser-based search demo. It ranks short passages with BM25 and shows the matching text directly. A Python tool makes a separate, offline version from a text PDF.",
+    text: "The browser ranks short passages with BM25 and shows the matching text directly. A Python tool makes a separate, offline version from a text PDF.",
     link: "https://github.com/AbdulBa4i/rag-qna-chatbot"
   }
 ];
