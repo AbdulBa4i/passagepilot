@@ -7,7 +7,7 @@ const cases = {
   'Education': ['Where do you study?', 'When will Abdul graduate?', 'What is your degree?'],
   'Coursework': ['Have you done a course on Coursera?', 'Any IBM certifications?'],
   'Roles of interest': ['Are you seeking an internship?', 'Which jobs interest you?'],
-  'RAG Q&A Chatbot': ['How are PDF passages ranked?', 'Does the chatbot work offline?', 'What is BM25?'],
+  'PassagePilot': ['How are PDF passages ranked?', 'Does the chatbot work offline?', 'What is BM25?'],
   'About Abdul': ['Introduce yourself', 'Who is Abdul Bari Siddiqua?']
 };
 let n=0, hits=0, first=0, reciprocal=0;

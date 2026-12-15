@@ -36,10 +36,10 @@ const profile = [
     text: "I’m looking for an internship or entry-level role in machine learning or software development. I’m especially interested in projects that use data to help people make decisions."
   },
   {
-    title: "RAG Q&A Chatbot",
-    tags: "chatbot rag search retrieval bm25 browser pdf offline build works architecture portfolio",
+    title: "PassagePilot",
+    tags: "passagepilot chatbot rag search retrieval bm25 browser pdf offline build works architecture portfolio",
     text: "The browser ranks short passages with BM25 and shows the matching text directly. A Python tool makes a separate, offline version from a text PDF.",
-    link: "https://github.com/AbdulBa4i/rag-qna-chatbot"
+    link: "https://github.com/AbdulBa4i/passagepilot"
   }
 ];
 if (typeof module !== "undefined") module.exports = profile;

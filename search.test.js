@@ -7,7 +7,7 @@ for (const [question, title] of [
   ['how does the compliance tool check packaging?', 'Legal metrology'],
   ['What programming languages do you use?', 'Technical skills'],
   ['Which roles are you looking for?', 'Roles of interest'],
-  ['how does this chatbot work?', 'RAG Q&A Chatbot'],
+  ['how does this chatbot work?', 'PassagePilot'],
   ['when do you graduate?', 'Education'],
   ['Who is Abdul?', 'About Abdul'],
   ['What is Abdul’s salary?', undefined],

@@ -1,10 +1,10 @@
-# RAG Q&A Chatbot
+# PassagePilot
 
-[Try the chatbot](https://abdulba4i.github.io/rag-qna-chatbot/)
+[Try PassagePilot](https://abdulba4i.github.io/passagepilot/)
 
 An offline demo of the retrieval step in retrieval-augmented generation (RAG). BM25 finds matching passages and shows them directly, without an LLM. Ask how [BizGuard AI](https://github.com/AbdulBa4i/bizguard-ai-public) explains a prediction, what the packaging compliance tool checks, or which programming languages I use.
 
-![RAG Q&A Chatbot showing a BizGuard AI question and its matching passage](preview.png)
+![PassagePilot showing a BizGuard AI question and its matching passage](preview.png)
 
 ## Try it locally
 
